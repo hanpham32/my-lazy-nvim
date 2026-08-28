@@ -235,8 +235,6 @@ return {
         filetypes = {
           "lua",
           "python",
-          "json",
-          "jsonc",
           "sh",
           "javascript",
           "javascriptreact",
@@ -268,8 +266,6 @@ return {
             lua = { luacheck, stylua },
             python = { flake8, black },
             typescript = { eslint, prettier_d },
-            json = { eslint, fixjson },
-            jsonc = { eslint, fixjson },
             sh = { shellcheck, shfmt },
             javascript = { eslint, prettier_d },
             javascriptreact = { eslint, prettier_d },
@@ -307,9 +303,6 @@ return {
           vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
           vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, opts)
           vim.keymap.set("n", "<leader>cl", "<cmd>LspInfo<cr>", opts)
-
-          -- Format
-          vim.keymap.set({ "n", "v" }, "<leader>cf", vim.lsp.buf.format, opts)
         end,
       })
     end,

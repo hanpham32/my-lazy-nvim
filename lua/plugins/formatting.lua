@@ -2,8 +2,26 @@ return {
   {
     "stevearc/conform.nvim",
     opts = {
+      formatters = {
+        -- Custom formatter for json/jsonc that uses the jsonls LSP via
+        -- vim.lsp.buf.format. This avoids the race where conform runs before
+        -- the LSP is attached and warns "no formatter available".
+        jsonls = {
+          format = function(self, ctx, lines, callback)
+            local clients = vim.lsp.get_clients({ bufnr = ctx.buf, name = "jsonls" })
+            if #clients == 0 then
+              callback(nil, lines)
+              return
+            end
+            local original = vim.api.nvim_buf_get_lines(ctx.buf, 0, -1, false)
+            vim.lsp.buf.format({ bufnr = ctx.buf, name = "jsonls", async = false })
+            local formatted = vim.api.nvim_buf_get_lines(ctx.buf, 0, -1, false)
+            vim.api.nvim_buf_set_lines(ctx.buf, 0, -1, false, original)
+            callback(nil, formatted)
+          end,
+        },
+      },
       formatters_by_ft = {
-        -- Updated syntax: use stop_after_first instead of nested tables
         javascript = { "prettier" },
         typescript = { "prettier" },
         javascriptreact = { "prettier" },
@@ -13,8 +31,6 @@ return {
         scss = { "prettier" },
         less = { "prettier" },
         html = { "prettier" },
-        json = { "prettier" },
-        jsonc = { "prettier" },
         yaml = { "prettier" },
         markdown = { "prettier" },
         ["markdown.mdx"] = { "prettier" },
@@ -25,15 +41,15 @@ return {
         python = { "black" },
         toml = { "taplo" },
         gdscript = { "gdscript-formatter" },
+        json = { "jsonls" },
+        jsonc = { "jsonls" },
       },
 
-      -- To specify running only the first available formatter, use this:
       default_format_opts = {
         timeout_ms = 2000,
-        async = false, -- not recommended to change
-        quiet = false, -- not recommended to change
-        lsp_fallback = true,
-        -- Set this option to stop after the first formatter succeeds
+        async = false,
+        quiet = false,
+        lsp_format = "never",
         stop_after_first = true,
       },
     },
