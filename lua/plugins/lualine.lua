@@ -102,14 +102,6 @@ return {
             color = { fg = "#ffffff", gui = "bold" },
           },
         },
-        lualine_y = {
-          {
-            "current_provider",
-            fmt = function()
-              return "󱜙 " .. require("avante.config").provider
-            end,
-          },
-        },
         lualine_z = { "location", { "progress", color = { fg = colors.bg, gui = "bold" } } },
       },
       tabline = {},
