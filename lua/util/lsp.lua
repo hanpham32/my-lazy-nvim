@@ -27,6 +27,27 @@ M.on_attach = function(client, bufnr)
   if client.name == "ts_ls" then
     mapkey("<leader>oi", "TypeScriptOrganizeImports", "n", opts) -- organise imports
   end
+
+  if client.name == "gopls" then
+    -- workaround for gopls not supporting semanticTokensProvider
+    -- https://github.com/golang/go/issues/54531#issuecomment-1464982242
+    if
+      client.config
+      and client.config.init_options
+      and client.config.init_options.semanticTokens
+      and not client.server_capabilities.semanticTokensProvider
+    then
+      local semantic = client.config.capabilities.textDocument.semanticTokens
+      client.server_capabilities.semanticTokensProvider = {
+        full = true,
+        legend = {
+          tokenTypes = semantic.tokenTypes,
+          tokenModifiers = semantic.tokenModifiers,
+        },
+        range = true,
+      }
+    end
+  end
 end
 
 M.typescript_organise_imports = {

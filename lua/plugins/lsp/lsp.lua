@@ -20,6 +20,9 @@ local ft = {
   "c",
   "bash",
   "go",
+  "gomod",
+  "gowork",
+  "gotmpl",
   "typescriptreact",
   "sh",
 }

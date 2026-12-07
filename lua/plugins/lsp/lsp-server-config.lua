@@ -49,7 +49,7 @@ function M.lsp_server_config()
           -- Or pull in all of 'runtimepath'.
           -- NOTE: this is a lot slower and will cause issues when working on
           -- your own configuration.
-          -- See https://github.com/neovim/nvim-lspconfig/issues/3189
+          -- See https://github.com/neovim/lspconfig/issues/3189
           -- library = {
           --   vim.api.nvim_get_runtime_file('', true),
           -- }
@@ -58,6 +58,49 @@ function M.lsp_server_config()
     end,
     settings = {
       Lua = {},
+    },
+  })
+
+  -- gopls settings (mirrors LazyVim's lang.go extra, which is shadowed by
+  -- this config). gopls is installed/enabled via mason-lspconfig.
+  vim.lsp.config("gopls", {
+    capabilities = capabilities,
+    init_options = {
+      semanticTokens = true,
+    },
+    settings = {
+      gopls = {
+        gofumpt = true,
+        codelenses = {
+          gc_details = false,
+          generate = true,
+          regenerate_cgo = true,
+          run_govulncheck = true,
+          test = true,
+          tidy = true,
+          upgrade_dependency = true,
+          vendor = true,
+        },
+        hints = {
+          assignVariableTypes = true,
+          compositeLiteralFields = true,
+          compositeLiteralTypes = true,
+          constantValues = true,
+          functionTypeParameters = true,
+          parameterNames = true,
+          rangeVariableTypes = true,
+        },
+        analyses = {
+          nilness = true,
+          unusedparams = true,
+          unusedwrite = true,
+          useany = true,
+        },
+        usePlaceholders = true,
+        completeUnimported = true,
+        staticcheck = true,
+        directoryFilters = { "-.git", "-.vscode", "-.idea", "-.vscode-test", "-node_modules" },
+      },
     },
   })
 end

@@ -50,7 +50,9 @@ return {
         async = false,
         quiet = false,
         lsp_format = "never",
-        stop_after_first = true,
+        -- must be false so the go formatter chain (goimports -> gofumpt)
+        -- from the lang.go extra runs in full
+        stop_after_first = false,
       },
     },
   },
